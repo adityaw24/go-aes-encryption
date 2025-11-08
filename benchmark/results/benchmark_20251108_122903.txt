@@ -1,0 +1,52 @@
+Running benchmarks...
+Date: Sat Nov  8 12:29:03 WIB 2025
+Go version: go version go1.24.3 darwin/amd64
+
+init global config instance failed. If you do not use this, just ignore it.  open conf/app.conf: no such file or directory
+goos: darwin
+goarch: amd64
+pkg: go-aes-encryption/benchmark
+cpu: VirtualApple @ 2.50GHz
+BenchmarkHealthCheck_StdHTTP-8           	 1296808	      2458 ns/op	    7127 B/op	      31 allocs/op
+BenchmarkHealthCheck_Echo-8              	 1476134	      2574 ns/op	    7196 B/op	      32 allocs/op
+BenchmarkHealthCheck_Beego-8             	 1102269	      3163 ns/op	    7760 B/op	      37 allocs/op
+BenchmarkHealthCheck_Gin-8               	 1462768	      2484 ns/op	    7132 B/op	      31 allocs/op
+BenchmarkGenerateKey_StdHTTP-8           	 1185429	      3085 ns/op	    7713 B/op	      33 allocs/op
+BenchmarkGenerateKey_Echo-8              	 1000000	      3629 ns/op	    7781 B/op	      34 allocs/op
+BenchmarkGenerateKey_Beego-8             	  766630	      4233 ns/op	    8554 B/op	      43 allocs/op
+BenchmarkGenerateKey_Gin-8               	 1000000	      3079 ns/op	    7717 B/op	      33 allocs/op
+BenchmarkEncrypt_StdHTTP-8               	  798256	      4358 ns/op	    9196 B/op	      42 allocs/op
+BenchmarkEncrypt_Echo-8                  	  846822	      4212 ns/op	    9266 B/op	      43 allocs/op
+BenchmarkEncrypt_Beego-8                 	  668373	      5875 ns/op	   10039 B/op	      52 allocs/op
+BenchmarkEncrypt_Gin-8                   	  731790	      4314 ns/op	    9202 B/op	      42 allocs/op
+BenchmarkDecrypt_StdHTTP-8               	  757592	      4007 ns/op	    9011 B/op	      38 allocs/op
+BenchmarkDecrypt_Echo-8                  	  905121	      3994 ns/op	    9080 B/op	      39 allocs/op
+BenchmarkDecrypt_Beego-8                 	  671566	      5018 ns/op	    9853 B/op	      48 allocs/op
+BenchmarkDecrypt_Gin-8                   	  828478	      4096 ns/op	    9017 B/op	      38 allocs/op
+BenchmarkHealthCheckParallel_StdHTTP-8   	 1515111	      2414 ns/op	    7133 B/op	      31 allocs/op
+BenchmarkHealthCheckParallel_Echo-8      	 1498844	      2548 ns/op	    7206 B/op	      32 allocs/op
+BenchmarkHealthCheckParallel_Beego-8     	 1000000	      3225 ns/op	    7788 B/op	      37 allocs/op
+BenchmarkHealthCheckParallel_Gin-8       	 1329147	      2874 ns/op	    7143 B/op	      31 allocs/op
+BenchmarkEncryptParallel_StdHTTP-8       	  938338	      3656 ns/op	    9199 B/op	      42 allocs/op
+BenchmarkEncryptParallel_Echo-8          	 1000000	      3616 ns/op	    9273 B/op	      43 allocs/op
+BenchmarkEncryptParallel_Beego-8         	  831462	      4410 ns/op	   10059 B/op	      52 allocs/op
+BenchmarkEncryptParallel_Gin-8           	  937370	      3915 ns/op	    9213 B/op	      42 allocs/op
+BenchmarkMemoryAlloc_StdHTTP-8           	  760886	      4787 ns/op	    8924 B/op	      42 allocs/op
+BenchmarkMemoryAlloc_Echo-8              	  817827	      4317 ns/op	    8994 B/op	      43 allocs/op
+BenchmarkMemoryAlloc_Beego-8             	  643428	      5364 ns/op	    9769 B/op	      52 allocs/op
+BenchmarkMemoryAlloc_Gin-8               	  813559	      4379 ns/op	    8930 B/op	      42 allocs/op
+PASS
+ok  	go-aes-encryption/benchmark	124.913s
+
+
+=== Performance Comparison ===
+Benchmark                                        StdHTTP            Echo             Chi
+--------------------------------------------------------------------------------
+Health Check                                                                            
+Generate Key                                                                            
+Encrypt                                                                                 
+Decrypt                                                                                 
+Health Check (Parallel)                                                                 
+Encrypt (Parallel)                                                                      
+
+Note: Lower numbers (ns/op) are better

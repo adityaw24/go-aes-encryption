@@ -1,0 +1,21 @@
+# Server Configuration
+PORT=5050
+
+# Server Implementation Type
+# Options: stdhttp, echo, chi
+# stdhttp = Standard library net/http
+# echo = Echo framework
+# chi = Chi router
+SERVER_TYPE=stdhttp
+
+# TLS/HTTP2 Configuration
+# Set to "true" to enable HTTPS with HTTP/2 support
+# Set to "false" for HTTP/1.1 (no TLS)
+TLS_ENABLED=true
+TLS_CERT_FILE=certs/server.crt
+TLS_KEY_FILE=certs/server.key
+
+# AES Encryption Key (Base64 encoded)
+# Key length: 32 bytes (256-bit) for AES-256
+# Generate new key: POST to /generate-key endpoint with {"key_length": 32}
+AES_KEY=yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY=

@@ -1,0 +1,52 @@
+═══════════════════════════════════════════════════════════════════
+  Multi-Endpoint Concurrent Stress Test - Summary
+  Generated: Sat Nov  8 12:54:12 WIB 2025
+═══════════════════════════════════════════════════════════════════
+
+Configuration:
+  - Requests per endpoint: 10000
+  - Concurrency per endpoint: 10
+  - Total requests: 40000
+  - Total concurrent workers: 40
+
+───────────────────────────────────────────────────────────────────
+
+Framework: Standard HTTP
+  Total Duration: 2s
+  /health: 7396.86 req/s (p95: )
+  /encrypt: 7338.34 req/s (p95: )
+  /decrypt: 7266.44 req/s (p95: )
+  /generate-key: 7286.43 req/s (p95: )
+
+───────────────────────────────────────────────────────────────────
+
+Framework: Echo Framework
+  Total Duration: 1s
+  /health: 11719.02 req/s (p95: )
+  /encrypt: 11686.49 req/s (p95: )
+  /decrypt: 11917.28 req/s (p95: )
+  /generate-key: 11755.50 req/s (p95: )
+
+───────────────────────────────────────────────────────────────────
+
+Framework: Gin Framework
+  Total Duration: 1s
+  /health: 11728.33 req/s (p95: )
+  /encrypt: 11690.52 req/s (p95: )
+  /decrypt: 11989.17 req/s (p95: )
+  /generate-key: 12100.10 req/s (p95: )
+
+───────────────────────────────────────────────────────────────────
+
+Framework: Beego Framework
+  Total Duration: 1s
+  /health: 11800.77 req/s (p95: )
+  /encrypt: 11859.72 req/s (p95: )
+  /decrypt: 11868.84 req/s (p95: )
+  /generate-key: 12140.65 req/s (p95: )
+
+───────────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════════
+End of Report
+═══════════════════════════════════════════════════════════════════

@@ -1,0 +1,19 @@
+
+Starting stress test...
+URL: http://localhost:8080/decrypt
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"ciphertext":"FBMl2Hj6P3Nb+RjbpLWALelYmS//PFxrMk81DdCwAy0aphDSR8yzO8spAdI2pM1VecakGlUMfNuohkODKzAAXQ==","key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    1.376189334s
+Requests/sec:      7266.44
+
+──────────────────────────────────────────

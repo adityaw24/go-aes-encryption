@@ -1,0 +1,19 @@
+
+Starting stress test...
+URL: http://localhost:8080/generate-key
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"key_length":32}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    823.678917ms
+Requests/sec:      12140.65
+
+──────────────────────────────────────────

@@ -1,0 +1,385 @@
+
+═══════════════════════════════════════════════════════════════════
+Framework: Standard HTTP
+Total Duration: 2s
+═══════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────
+Endpoint: /health
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/health
+Method: GET
+Total Requests: 10000
+Concurrency: 10
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    1.35192575s
+Requests/sec:      7396.86
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /encrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/encrypt
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY=","plaintext":"Hello, this is a test message for benchmarking!"}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    1.362706667s
+Requests/sec:      7338.34
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /decrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/decrypt
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"ciphertext":"FBMl2Hj6P3Nb+RjbpLWALelYmS//PFxrMk81DdCwAy0aphDSR8yzO8spAdI2pM1VecakGlUMfNuohkODKzAAXQ==","key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    1.376189334s
+Requests/sec:      7266.44
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /generate-key
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/generate-key
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"key_length":32}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    1.372414417s
+Requests/sec:      7286.43
+
+──────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════════
+Framework: Echo Framework
+Total Duration: 1s
+═══════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────
+Endpoint: /health
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/health
+Method: GET
+Total Requests: 10000
+Concurrency: 10
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    853.313834ms
+Requests/sec:      11719.02
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /encrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/encrypt
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY=","plaintext":"Hello, this is a test message for benchmarking!"}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    855.68875ms
+Requests/sec:      11686.49
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /decrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/decrypt
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"ciphertext":"FBMl2Hj6P3Nb+RjbpLWALelYmS//PFxrMk81DdCwAy0aphDSR8yzO8spAdI2pM1VecakGlUMfNuohkODKzAAXQ==","key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    839.117667ms
+Requests/sec:      11917.28
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /generate-key
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/generate-key
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"key_length":32}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    850.665958ms
+Requests/sec:      11755.50
+
+──────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════════
+Framework: Gin Framework
+Total Duration: 1s
+═══════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────
+Endpoint: /health
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/health
+Method: GET
+Total Requests: 10000
+Concurrency: 10
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    852.636541ms
+Requests/sec:      11728.33
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /encrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/encrypt
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY=","plaintext":"Hello, this is a test message for benchmarking!"}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    855.393875ms
+Requests/sec:      11690.52
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /decrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/decrypt
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"ciphertext":"FBMl2Hj6P3Nb+RjbpLWALelYmS//PFxrMk81DdCwAy0aphDSR8yzO8spAdI2pM1VecakGlUMfNuohkODKzAAXQ==","key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    834.08625ms
+Requests/sec:      11989.17
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /generate-key
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/generate-key
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"key_length":32}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    826.439208ms
+Requests/sec:      12100.10
+
+──────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════════
+Framework: Beego Framework
+Total Duration: 1s
+═══════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────
+Endpoint: /health
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/health
+Method: GET
+Total Requests: 10000
+Concurrency: 10
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    847.402667ms
+Requests/sec:      11800.77
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /encrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/encrypt
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY=","plaintext":"Hello, this is a test message for benchmarking!"}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    843.190334ms
+Requests/sec:      11859.72
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /decrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/decrypt
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"ciphertext":"FBMl2Hj6P3Nb+RjbpLWALelYmS//PFxrMk81DdCwAy0aphDSR8yzO8spAdI2pM1VecakGlUMfNuohkODKzAAXQ==","key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    842.542209ms
+Requests/sec:      11868.84
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /generate-key
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/generate-key
+Method: POST
+Total Requests: 10000
+Concurrency: 10
+Body: {"key_length":32}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    10000
+Successful:        0 (0.00%)
+Failed:            10000 (100.00%)
+Total Duration:    823.678917ms
+Requests/sec:      12140.65
+
+──────────────────────────────────────────
+
