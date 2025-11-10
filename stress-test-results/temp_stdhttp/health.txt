@@ -2,17 +2,25 @@
 Starting stress test...
 URL: http://localhost:8080/health
 Method: GET
-Total Requests: 10000
+Total Requests: 5000
 Concurrency: 10
 
 Running...
 
 ───── Stress Test Results ─────
 
-Total Requests:    10000
-Successful:        0 (0.00%)
-Failed:            10000 (100.00%)
-Total Duration:    1.35192575s
-Requests/sec:      7396.86
+Total Requests:    5000
+Successful:        5000 (100.00%)
+Failed:            0 (0.00%)
+Total Duration:    554.70175ms
+Requests/sec:      9013.85
+
+Latency Statistics:
+  Min:             30.875µs
+  Max:             36.764542ms
+  Average:         1.04549ms
+  Median (p50):    247.666µs
+  p95:             5.108584ms
+  p99:             17.374625ms
 
 ──────────────────────────────────────────

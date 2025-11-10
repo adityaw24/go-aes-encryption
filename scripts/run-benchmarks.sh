@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # AES Encryption Service - Benchmark Script
-# Compares performance of Standard HTTP, Echo, and Chi implementations
+# Compares performance of Standard HTTP, Echo, Beego, and Gin implementations
 
 echo "=========================================="
 echo "AES Encryption Service - Benchmark"
@@ -35,55 +35,173 @@ echo "=========================================="
 cat > /tmp/benchmark_compare.awk << 'EOF'
 BEGIN {
     print "\n=== Performance Comparison ==="
-    print sprintf("%-40s %15s %15s %15s", "Benchmark", "StdHTTP", "Echo", "Chi")
-    print "--------------------------------------------------------------------------------"
+    print sprintf("%-40s %12s %12s %12s %12s %12s", "Benchmark", "StdHTTP", "Echo", "Beego", "Gin", "Winner")
+    print "----------------------------------------------------------------------------------------------------"
 }
 
-/BenchmarkHealthCheck-/ {
-    if ($1 ~ /StdHTTP/) { std_health = $3; std_health_ns = $4 }
-    if ($1 ~ /Echo/) { echo_health = $3; echo_health_ns = $4 }
-    if ($1 ~ /Chi/) { chi_health = $3; chi_health_ns = $4 }
+# Parse benchmark results (field 2 is iterations, field 3 is ns/op value, field 4 is "ns/op")
+/^BenchmarkHealthCheck_/ && !/Parallel/ {
+    if ($1 ~ /_StdHTTP-/) { std_health_ns = $3 }
+    if ($1 ~ /_Echo-/) { echo_health_ns = $3 }
+    if ($1 ~ /_Beego-/) { beego_health_ns = $3 }
+    if ($1 ~ /_Gin-/) { gin_health_ns = $3 }
 }
 
-/BenchmarkGenerateKey-/ {
-    if ($1 ~ /StdHTTP/) { std_genkey = $3; std_genkey_ns = $4 }
-    if ($1 ~ /Echo/) { echo_genkey = $3; echo_genkey_ns = $4 }
-    if ($1 ~ /Chi/) { chi_genkey = $3; chi_genkey_ns = $4 }
+/^BenchmarkGenerateKey_/ {
+    if ($1 ~ /_StdHTTP-/) { std_genkey_ns = $3 }
+    if ($1 ~ /_Echo-/) { echo_genkey_ns = $3 }
+    if ($1 ~ /_Beego-/) { beego_genkey_ns = $3 }
+    if ($1 ~ /_Gin-/) { gin_genkey_ns = $3 }
 }
 
-/BenchmarkEncrypt-/ && !/Parallel/ {
-    if ($1 ~ /StdHTTP/) { std_enc = $3; std_enc_ns = $4 }
-    if ($1 ~ /Echo/) { echo_enc = $3; echo_enc_ns = $4 }
-    if ($1 ~ /Chi/) { chi_enc = $3; chi_enc_ns = $4 }
+/^BenchmarkEncrypt_/ && !/Parallel/ {
+    if ($1 ~ /_StdHTTP-/) { std_enc_ns = $3 }
+    if ($1 ~ /_Echo-/) { echo_enc_ns = $3 }
+    if ($1 ~ /_Beego-/) { beego_enc_ns = $3 }
+    if ($1 ~ /_Gin-/) { gin_enc_ns = $3 }
 }
 
-/BenchmarkDecrypt-/ && !/Parallel/ {
-    if ($1 ~ /StdHTTP/) { std_dec = $3; std_dec_ns = $4 }
-    if ($1 ~ /Echo/) { echo_dec = $3; echo_dec_ns = $4 }
-    if ($1 ~ /Chi/) { chi_dec = $3; chi_dec_ns = $4 }
+/^BenchmarkDecrypt_/ && !/Parallel/ {
+    if ($1 ~ /_StdHTTP-/) { std_dec_ns = $3 }
+    if ($1 ~ /_Echo-/) { echo_dec_ns = $3 }
+    if ($1 ~ /_Beego-/) { beego_dec_ns = $3 }
+    if ($1 ~ /_Gin-/) { gin_dec_ns = $3 }
 }
 
-/BenchmarkHealthCheckParallel-/ {
-    if ($1 ~ /StdHTTP/) { std_health_par = $3; std_health_par_ns = $4 }
-    if ($1 ~ /Echo/) { echo_health_par = $3; echo_health_par_ns = $4 }
-    if ($1 ~ /Chi/) { chi_health_par = $3; chi_health_par_ns = $4 }
+/^BenchmarkHealthCheckParallel_/ {
+    if ($1 ~ /_StdHTTP-/) { std_health_par_ns = $3 }
+    if ($1 ~ /_Echo-/) { echo_health_par_ns = $3 }
+    if ($1 ~ /_Beego-/) { beego_health_par_ns = $3 }
+    if ($1 ~ /_Gin-/) { gin_health_par_ns = $3 }
 }
 
-/BenchmarkEncryptParallel-/ {
-    if ($1 ~ /StdHTTP/) { std_enc_par = $3; std_enc_par_ns = $4 }
-    if ($1 ~ /Echo/) { echo_enc_par = $3; echo_enc_par_ns = $4 }
-    if ($1 ~ /Chi/) { chi_enc_par = $3; chi_enc_par_ns = $4 }
+/^BenchmarkEncryptParallel_/ {
+    if ($1 ~ /_StdHTTP-/) { std_enc_par_ns = $3 }
+    if ($1 ~ /_Echo-/) { echo_enc_par_ns = $3 }
+    if ($1 ~ /_Beego-/) { beego_enc_par_ns = $3 }
+    if ($1 ~ /_Gin-/) { gin_enc_par_ns = $3 }
+}
+
+/^BenchmarkDecryptParallel_/ {
+    if ($1 ~ /_StdHTTP-/) { std_dec_par_ns = $3 }
+    if ($1 ~ /_Echo-/) { echo_dec_par_ns = $3 }
+    if ($1 ~ /_Beego-/) { beego_dec_par_ns = $3 }
+    if ($1 ~ /_Gin-/) { gin_dec_par_ns = $3 }
+}
+
+/^BenchmarkMemoryAlloc_/ {
+    if ($1 ~ /_StdHTTP-/) { std_mem_ns = $3 }
+    if ($1 ~ /_Echo-/) { echo_mem_ns = $3 }
+    if ($1 ~ /_Beego-/) { beego_mem_ns = $3 }
+    if ($1 ~ /_Gin-/) { gin_mem_ns = $3 }
+}
+
+function find_winner(std, echo, beego, gin) {
+    min_val = std + 0
+    winner = "StdHTTP"
+
+    if (echo + 0 < min_val && echo + 0 > 0) { min_val = echo + 0; winner = "Echo" }
+    if (beego + 0 < min_val && beego + 0 > 0) { min_val = beego + 0; winner = "Beego" }
+    if (gin + 0 < min_val && gin + 0 > 0) { min_val = gin + 0; winner = "Gin" }
+
+    return winner
 }
 
 END {
-    print sprintf("%-40s %15s %15s %15s", "Health Check", std_health_ns, echo_health_ns, chi_health_ns)
-    print sprintf("%-40s %15s %15s %15s", "Generate Key", std_genkey_ns, echo_genkey_ns, chi_genkey_ns)
-    print sprintf("%-40s %15s %15s %15s", "Encrypt", std_enc_ns, echo_enc_ns, chi_enc_ns)
-    print sprintf("%-40s %15s %15s %15s", "Decrypt", std_dec_ns, echo_dec_ns, chi_dec_ns)
-    print sprintf("%-40s %15s %15s %15s", "Health Check (Parallel)", std_health_par_ns, echo_health_par_ns, chi_health_par_ns)
-    print sprintf("%-40s %15s %15s %15s", "Encrypt (Parallel)", std_enc_par_ns, echo_enc_par_ns, chi_enc_par_ns)
+    # Health Check
+    winner = find_winner(std_health_ns, echo_health_ns, beego_health_ns, gin_health_ns)
+    print sprintf("%-40s %12s %12s %12s %12s %12s", "Health Check", std_health_ns, echo_health_ns, beego_health_ns, gin_health_ns, winner)
+
+    # Generate Key
+    winner = find_winner(std_genkey_ns, echo_genkey_ns, beego_genkey_ns, gin_genkey_ns)
+    print sprintf("%-40s %12s %12s %12s %12s %12s", "Generate Key", std_genkey_ns, echo_genkey_ns, beego_genkey_ns, gin_genkey_ns, winner)
+
+    # Encrypt
+    winner = find_winner(std_enc_ns, echo_enc_ns, beego_enc_ns, gin_enc_ns)
+    print sprintf("%-40s %12s %12s %12s %12s %12s", "Encrypt", std_enc_ns, echo_enc_ns, beego_enc_ns, gin_enc_ns, winner)
+
+    # Decrypt
+    winner = find_winner(std_dec_ns, echo_dec_ns, beego_dec_ns, gin_dec_ns)
+    print sprintf("%-40s %12s %12s %12s %12s %12s", "Decrypt", std_dec_ns, echo_dec_ns, beego_dec_ns, gin_dec_ns, winner)
+
+    # Health Check Parallel
+    winner = find_winner(std_health_par_ns, echo_health_par_ns, beego_health_par_ns, gin_health_par_ns)
+    print sprintf("%-40s %12s %12s %12s %12s %12s", "Health Check (Parallel)", std_health_par_ns, echo_health_par_ns, beego_health_par_ns, gin_health_par_ns, winner)
+
+    # Encrypt Parallel
+    winner = find_winner(std_enc_par_ns, echo_enc_par_ns, beego_enc_par_ns, gin_enc_par_ns)
+    print sprintf("%-40s %12s %12s %12s %12s %12s", "Encrypt (Parallel)", std_enc_par_ns, echo_enc_par_ns, beego_enc_par_ns, gin_enc_par_ns, winner)
+
+    # Decrypt Parallel
+    winner = find_winner(std_dec_par_ns, echo_dec_par_ns, beego_dec_par_ns, gin_dec_par_ns)
+    print sprintf("%-40s %12s %12s %12s %12s %12s", "Decrypt (Parallel)", std_dec_par_ns, echo_dec_par_ns, beego_dec_par_ns, gin_dec_par_ns, winner)
+
+    # Memory Allocation
+    winner = find_winner(std_mem_ns, echo_mem_ns, beego_mem_ns, gin_mem_ns)
+    print sprintf("%-40s %12s %12s %12s %12s %12s", "Memory Allocation", std_mem_ns, echo_mem_ns, beego_mem_ns, gin_mem_ns, winner)
+
     print ""
     print "Note: Lower numbers (ns/op) are better"
+    print ""
+
+    # Calculate wins
+    std_wins = 0; echo_wins = 0; beego_wins = 0; gin_wins = 0
+
+    if (find_winner(std_health_ns, echo_health_ns, beego_health_ns, gin_health_ns) == "StdHTTP") std_wins++
+    if (find_winner(std_health_ns, echo_health_ns, beego_health_ns, gin_health_ns) == "Echo") echo_wins++
+    if (find_winner(std_health_ns, echo_health_ns, beego_health_ns, gin_health_ns) == "Beego") beego_wins++
+    if (find_winner(std_health_ns, echo_health_ns, beego_health_ns, gin_health_ns) == "Gin") gin_wins++
+
+    if (find_winner(std_genkey_ns, echo_genkey_ns, beego_genkey_ns, gin_genkey_ns) == "StdHTTP") std_wins++
+    if (find_winner(std_genkey_ns, echo_genkey_ns, beego_genkey_ns, gin_genkey_ns) == "Echo") echo_wins++
+    if (find_winner(std_genkey_ns, echo_genkey_ns, beego_genkey_ns, gin_genkey_ns) == "Beego") beego_wins++
+    if (find_winner(std_genkey_ns, echo_genkey_ns, beego_genkey_ns, gin_genkey_ns) == "Gin") gin_wins++
+
+    if (find_winner(std_enc_ns, echo_enc_ns, beego_enc_ns, gin_enc_ns) == "StdHTTP") std_wins++
+    if (find_winner(std_enc_ns, echo_enc_ns, beego_enc_ns, gin_enc_ns) == "Echo") echo_wins++
+    if (find_winner(std_enc_ns, echo_enc_ns, beego_enc_ns, gin_enc_ns) == "Beego") beego_wins++
+    if (find_winner(std_enc_ns, echo_enc_ns, beego_enc_ns, gin_enc_ns) == "Gin") gin_wins++
+
+    if (find_winner(std_dec_ns, echo_dec_ns, beego_dec_ns, gin_dec_ns) == "StdHTTP") std_wins++
+    if (find_winner(std_dec_ns, echo_dec_ns, beego_dec_ns, gin_dec_ns) == "Echo") echo_wins++
+    if (find_winner(std_dec_ns, echo_dec_ns, beego_dec_ns, gin_dec_ns) == "Beego") beego_wins++
+    if (find_winner(std_dec_ns, echo_dec_ns, beego_dec_ns, gin_dec_ns) == "Gin") gin_wins++
+
+    if (find_winner(std_health_par_ns, echo_health_par_ns, beego_health_par_ns, gin_health_par_ns) == "StdHTTP") std_wins++
+    if (find_winner(std_health_par_ns, echo_health_par_ns, beego_health_par_ns, gin_health_par_ns) == "Echo") echo_wins++
+    if (find_winner(std_health_par_ns, echo_health_par_ns, beego_health_par_ns, gin_health_par_ns) == "Beego") beego_wins++
+    if (find_winner(std_health_par_ns, echo_health_par_ns, beego_health_par_ns, gin_health_par_ns) == "Gin") gin_wins++
+
+    if (find_winner(std_enc_par_ns, echo_enc_par_ns, beego_enc_par_ns, gin_enc_par_ns) == "StdHTTP") std_wins++
+    if (find_winner(std_enc_par_ns, echo_enc_par_ns, beego_enc_par_ns, gin_enc_par_ns) == "Echo") echo_wins++
+    if (find_winner(std_enc_par_ns, echo_enc_par_ns, beego_enc_par_ns, gin_enc_par_ns) == "Beego") beego_wins++
+    if (find_winner(std_enc_par_ns, echo_enc_par_ns, beego_enc_par_ns, gin_enc_par_ns) == "Gin") gin_wins++
+
+    if (find_winner(std_dec_par_ns, echo_dec_par_ns, beego_dec_par_ns, gin_dec_par_ns) == "StdHTTP") std_wins++
+    if (find_winner(std_dec_par_ns, echo_dec_par_ns, beego_dec_par_ns, gin_dec_par_ns) == "Echo") echo_wins++
+    if (find_winner(std_dec_par_ns, echo_dec_par_ns, beego_dec_par_ns, gin_dec_par_ns) == "Beego") beego_wins++
+    if (find_winner(std_dec_par_ns, echo_dec_par_ns, beego_dec_par_ns, gin_dec_par_ns) == "Gin") gin_wins++
+
+    if (find_winner(std_mem_ns, echo_mem_ns, beego_mem_ns, gin_mem_ns) == "StdHTTP") std_wins++
+    if (find_winner(std_mem_ns, echo_mem_ns, beego_mem_ns, gin_mem_ns) == "Echo") echo_wins++
+    if (find_winner(std_mem_ns, echo_mem_ns, beego_mem_ns, gin_mem_ns) == "Beego") beego_wins++
+    if (find_winner(std_mem_ns, echo_mem_ns, beego_mem_ns, gin_mem_ns) == "Gin") gin_wins++
+
+    print "=== Overall Winner Summary ==="
+    print sprintf("Standard HTTP: %d wins", std_wins)
+    print sprintf("Echo:          %d wins", echo_wins)
+    print sprintf("Beego:         %d wins", beego_wins)
+    print sprintf("Gin:           %d wins", gin_wins)
+    print ""
+
+    # Determine overall winner
+    max_wins = std_wins
+    overall_winner = "Standard HTTP"
+    if (echo_wins > max_wins) { max_wins = echo_wins; overall_winner = "Echo" }
+    if (beego_wins > max_wins) { max_wins = beego_wins; overall_winner = "Beego" }
+    if (gin_wins > max_wins) { max_wins = gin_wins; overall_winner = "Gin" }
+
+    print "Overall Winner: " overall_winner " with " max_wins " wins out of 8 benchmarks"
 }
 EOF
 

@@ -1,0 +1,66 @@
+Running benchmarks...
+Date: Mon Nov 10 14:49:29 WIB 2025
+Go version: go version go1.24.3 darwin/amd64
+
+init global config instance failed. If you do not use this, just ignore it.  open conf/app.conf: no such file or directory
+goos: darwin
+goarch: amd64
+pkg: go-aes-encryption/benchmark
+cpu: VirtualApple @ 2.50GHz
+BenchmarkHealthCheck_StdHTTP-8           	 1431255	      2732 ns/op	    7127 B/op	      31 allocs/op
+BenchmarkHealthCheck_Echo-8              	 1371740	      2610 ns/op	    7196 B/op	      32 allocs/op
+BenchmarkHealthCheck_Beego-8             	  981261	      3659 ns/op	    7760 B/op	      37 allocs/op
+BenchmarkHealthCheck_Gin-8               	 1420564	      2618 ns/op	    7132 B/op	      31 allocs/op
+BenchmarkGenerateKey_StdHTTP-8           	  946594	      3367 ns/op	    7713 B/op	      33 allocs/op
+BenchmarkGenerateKey_Echo-8              	 1000000	      3220 ns/op	    7781 B/op	      34 allocs/op
+BenchmarkGenerateKey_Beego-8             	  795279	      4300 ns/op	    8553 B/op	      43 allocs/op
+BenchmarkGenerateKey_Gin-8               	 1000000	      3216 ns/op	    7717 B/op	      33 allocs/op
+BenchmarkEncrypt_StdHTTP-8               	  818194	      4252 ns/op	    9196 B/op	      42 allocs/op
+BenchmarkEncrypt_Echo-8                  	  845910	      4537 ns/op	    9266 B/op	      43 allocs/op
+BenchmarkEncrypt_Beego-8                 	  664118	      5712 ns/op	   10039 B/op	      52 allocs/op
+BenchmarkEncrypt_Gin-8                   	  854836	      4280 ns/op	    9202 B/op	      42 allocs/op
+BenchmarkDecrypt_StdHTTP-8               	  885313	      3904 ns/op	    9011 B/op	      38 allocs/op
+BenchmarkDecrypt_Echo-8                  	  933747	      4104 ns/op	    9080 B/op	      39 allocs/op
+BenchmarkDecrypt_Beego-8                 	  727057	      5036 ns/op	    9853 B/op	      48 allocs/op
+BenchmarkDecrypt_Gin-8                   	  911622	      4180 ns/op	    9017 B/op	      38 allocs/op
+BenchmarkHealthCheckParallel_StdHTTP-8   	 1518968	      2261 ns/op	    7133 B/op	      31 allocs/op
+BenchmarkHealthCheckParallel_Echo-8      	 1535148	      2642 ns/op	    7206 B/op	      32 allocs/op
+BenchmarkHealthCheckParallel_Beego-8     	 1256122	      2870 ns/op	    7788 B/op	      37 allocs/op
+BenchmarkHealthCheckParallel_Gin-8       	 1332264	      2405 ns/op	    7143 B/op	      31 allocs/op
+BenchmarkEncryptParallel_StdHTTP-8       	 1000000	      3678 ns/op	    9200 B/op	      42 allocs/op
+BenchmarkEncryptParallel_Echo-8          	  979708	      4065 ns/op	    9272 B/op	      43 allocs/op
+BenchmarkEncryptParallel_Beego-8         	  807268	      4405 ns/op	   10057 B/op	      52 allocs/op
+BenchmarkEncryptParallel_Gin-8           	  966746	      3758 ns/op	    9212 B/op	      42 allocs/op
+BenchmarkDecryptParallel_StdHTTP-8       	 1000000	      3567 ns/op	    9016 B/op	      38 allocs/op
+BenchmarkDecryptParallel_Echo-8          	 1000000	      3992 ns/op	    9092 B/op	      39 allocs/op
+BenchmarkDecryptParallel_Beego-8         	  705337	      4651 ns/op	    9885 B/op	      48 allocs/op
+BenchmarkDecryptParallel_Gin-8           	 1000000	      3678 ns/op	    9030 B/op	      38 allocs/op
+BenchmarkMemoryAlloc_StdHTTP-8           	  834516	      4217 ns/op	    8924 B/op	      42 allocs/op
+BenchmarkMemoryAlloc_Echo-8              	  873925	      4486 ns/op	    8995 B/op	      43 allocs/op
+BenchmarkMemoryAlloc_Beego-8             	  650926	      5653 ns/op	    9770 B/op	      52 allocs/op
+BenchmarkMemoryAlloc_Gin-8               	  814159	      4572 ns/op	    8931 B/op	      42 allocs/op
+PASS
+ok  	go-aes-encryption/benchmark	136.480s
+
+
+=== Performance Comparison ===
+Benchmark                                     StdHTTP         Echo        Beego          Gin       Winner
+----------------------------------------------------------------------------------------------------
+Health Check                                     2732         2610         3659         2618         Echo
+Generate Key                                     3367         3220         4300         3216          Gin
+Encrypt                                          4252         4537         5712         4280      StdHTTP
+Decrypt                                          3904         4104         5036         4180      StdHTTP
+Health Check (Parallel)                          2261         2642         2870         2405      StdHTTP
+Encrypt (Parallel)                               3678         4065         4405         3758      StdHTTP
+Decrypt (Parallel)                               3567         3992         4651         3678      StdHTTP
+Memory Allocation                                4217         4486         5653         4572      StdHTTP
+
+Note: Lower numbers (ns/op) are better
+
+=== Overall Winner Summary ===
+Standard HTTP: 6 wins
+Echo:          1 wins
+Beego:         0 wins
+Gin:           1 wins
+
+Overall Winner: Standard HTTP with 6 wins out of 8 benchmarks

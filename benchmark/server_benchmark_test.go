@@ -324,6 +324,55 @@ func BenchmarkEncryptParallel_Gin(b *testing.B) {
 	})
 }
 
+// Benchmark with concurrent decrypt operations
+func BenchmarkDecryptParallel_StdHTTP(b *testing.B) {
+	handler := setupStdHTTP()
+	ciphertext := getValidCiphertext()
+	body := []byte(`{"ciphertext": "` + ciphertext + `", "key": "yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}`)
+	b.ResetTimer()
+	b.RunParallel(func(pb *testing.PB) {
+		for pb.Next() {
+			makeRequest(b, handler, "POST", "/decrypt", body)
+		}
+	})
+}
+
+func BenchmarkDecryptParallel_Echo(b *testing.B) {
+	handler := setupEcho()
+	ciphertext := getValidCiphertext()
+	body := []byte(`{"ciphertext": "` + ciphertext + `", "key": "yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}`)
+	b.ResetTimer()
+	b.RunParallel(func(pb *testing.PB) {
+		for pb.Next() {
+			makeRequest(b, handler, "POST", "/decrypt", body)
+		}
+	})
+}
+
+func BenchmarkDecryptParallel_Beego(b *testing.B) {
+	handler := setupBeego()
+	ciphertext := getValidCiphertext()
+	body := []byte(`{"ciphertext": "` + ciphertext + `", "key": "yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}`)
+	b.ResetTimer()
+	b.RunParallel(func(pb *testing.PB) {
+		for pb.Next() {
+			makeRequest(b, handler, "POST", "/decrypt", body)
+		}
+	})
+}
+
+func BenchmarkDecryptParallel_Gin(b *testing.B) {
+	handler := setupGin()
+	ciphertext := getValidCiphertext()
+	body := []byte(`{"ciphertext": "` + ciphertext + `", "key": "yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}`)
+	b.ResetTimer()
+	b.RunParallel(func(pb *testing.PB) {
+		for pb.Next() {
+			makeRequest(b, handler, "POST", "/decrypt", body)
+		}
+	})
+}
+
 // Memory allocation benchmarks
 func BenchmarkMemoryAlloc_StdHTTP(b *testing.B) {
 	handler := setupStdHTTP()

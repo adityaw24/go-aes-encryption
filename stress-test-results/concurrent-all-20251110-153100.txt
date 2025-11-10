@@ -1,0 +1,112 @@
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;35mTesting: Standard HTTP[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;32mStarting Standard HTTP server...[0m
+[1;33mWaiting for server to be ready...[0m
+[0;32m✓ Server is ready![0m
+[0;36mRunning concurrent tests on all endpoints...[0m
+[0;32m  ✓ Health endpoint completed[0m
+[0;32m  ✓ Encrypt endpoint completed[0m
+[0;32m  ✓ Decrypt endpoint completed[0m
+[0;32m  ✓ Generate-key endpoint completed[0m
+
+[0;36mResults for Standard HTTP:[0m
+
+  [1;33m/health[0m
+    Throughput: [0;32m9013.85 req/s[0m
+    p95:        [0;34m5.108584ms[0m
+  [1;33m/encrypt[0m
+    Throughput: [0;32m9106.51 req/s[0m
+    p95:        [0;34m4.853708ms[0m
+  [1;33m/decrypt[0m
+    Throughput: [0;32m9288.27 req/s[0m
+    p95:        [0;34m4.404958ms[0m
+  [1;33m/generate-key[0m
+    Throughput: [0;32m9037.99 req/s[0m
+    p95:        [0;34m5.257291ms[0m
+[1;33mStopping server...[0m
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;35mTesting: Echo Framework[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;32mStarting Echo Framework server...[0m
+[1;33mWaiting for server to be ready...[0m
+[0;32m✓ Server is ready![0m
+[0;36mRunning concurrent tests on all endpoints...[0m
+[0;32m  ✓ Health endpoint completed[0m
+[0;32m  ✓ Encrypt endpoint completed[0m
+[0;32m  ✓ Decrypt endpoint completed[0m
+[0;32m  ✓ Generate-key endpoint completed[0m
+
+[0;36mResults for Echo Framework:[0m
+
+  [1;33m/health[0m
+    Throughput: [0;32m10667.55 req/s[0m
+    p95:        [0;34m3.386292ms[0m
+  [1;33m/encrypt[0m
+    Throughput: [0;32m7058.79 req/s[0m
+    p95:        [0;34m6.19425ms[0m
+  [1;33m/decrypt[0m
+    Throughput: [0;32m7074.51 req/s[0m
+    p95:        [0;34m6.198625ms[0m
+  [1;33m/generate-key[0m
+    Throughput: [0;32m6924.85 req/s[0m
+    p95:        [0;34m6.806625ms[0m
+[1;33mStopping server...[0m
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;35mTesting: Gin Framework[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;32mStarting Gin Framework server...[0m
+[1;33mWaiting for server to be ready...[0m
+[0;32m✓ Server is ready![0m
+[0;36mRunning concurrent tests on all endpoints...[0m
+[0;32m  ✓ Health endpoint completed[0m
+[0;32m  ✓ Encrypt endpoint completed[0m
+[0;32m  ✓ Decrypt endpoint completed[0m
+[0;32m  ✓ Generate-key endpoint completed[0m
+
+[0;36mResults for Gin Framework:[0m
+
+  [1;33m/health[0m
+    Throughput: [0;32m4522.23 req/s[0m
+    p95:        [0;34m7.941541ms[0m
+  [1;33m/encrypt[0m
+    Throughput: [0;32m4513.58 req/s[0m
+    p95:        [0;34m8.269417ms[0m
+  [1;33m/decrypt[0m
+    Throughput: [0;32m4520.51 req/s[0m
+    p95:        [0;34m7.977666ms[0m
+  [1;33m/generate-key[0m
+    Throughput: [0;32m4519.89 req/s[0m
+    p95:        [0;34m8.561209ms[0m
+[1;33mStopping server...[0m
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;35mTesting: Beego Framework[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;32mStarting Beego Framework server...[0m
+[1;33mWaiting for server to be ready...[0m
+[0;32m✓ Server is ready![0m
+[0;36mRunning concurrent tests on all endpoints...[0m
+[0;32m  ✓ Health endpoint completed[0m
+[0;32m  ✓ Encrypt endpoint completed[0m
+[0;32m  ✓ Decrypt endpoint completed[0m
+[0;32m  ✓ Generate-key endpoint completed[0m
+
+[0;36mResults for Beego Framework:[0m
+
+  [1;33m/health[0m
+    Throughput: [0;32m4575.79 req/s[0m
+    p95:        [0;34m8.082541ms[0m
+  [1;33m/encrypt[0m
+    Throughput: [0;32m4560.51 req/s[0m
+    p95:        [0;34m7.722042ms[0m
+  [1;33m/decrypt[0m
+    Throughput: [0;32m4572.97 req/s[0m
+    p95:        [0;34m7.8975ms[0m
+  [1;33m/generate-key[0m
+    Throughput: [0;32m4568.27 req/s[0m
+    p95:        [0;34m7.6525ms[0m
+[1;33mStopping server...[0m

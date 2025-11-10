@@ -1,0 +1,52 @@
+═══════════════════════════════════════════════════════════════════
+  Multi-Endpoint Concurrent Stress Test - Summary
+  Generated: Mon Nov 10 15:01:31 WIB 2025
+═══════════════════════════════════════════════════════════════════
+
+Configuration:
+  - Requests per endpoint: 3000
+  - Concurrency per endpoint: 30
+  - Total requests: 12000
+  - Total concurrent workers: 120
+
+───────────────────────────────────────────────────────────────────
+
+Framework: Standard HTTP
+  Total Duration: 2s
+  /health: 4134.47 req/s (p95: 28.827958ms)
+  /encrypt: 4105.48 req/s (p95: 31.495333ms)
+  /decrypt: 4240.06 req/s (p95: 17.75325ms)
+  /generate-key: 4391.22 req/s (p95: 33.272708ms)
+
+───────────────────────────────────────────────────────────────────
+
+Framework: Echo Framework
+  Total Duration: 1s
+  /health: 8938.69 req/s (p95: 14.045792ms)
+  /encrypt: 8461.90 req/s (p95: 13.894875ms)
+  /decrypt: 8062.16 req/s (p95: 16.621584ms)
+  /generate-key: 8160.68 req/s (p95: 15.863542ms)
+
+───────────────────────────────────────────────────────────────────
+
+Framework: Gin Framework
+  Total Duration: 1s
+  /health: 3722.19 req/s (p95: 18.845333ms)
+  /encrypt: 3632.78 req/s (p95: 26.501959ms)
+  /decrypt: 3630.23 req/s (p95: 29.521042ms)
+  /generate-key: 3630.31 req/s (p95: 28.177791ms)
+
+───────────────────────────────────────────────────────────────────
+
+Framework: Beego Framework
+  Total Duration: 0s
+  /health: 9355.52 req/s (p95: 12.689459ms)
+  /encrypt: 8685.26 req/s (p95: 13.897708ms)
+  /decrypt: 8852.81 req/s (p95: 13.117167ms)
+  /generate-key: 8633.99 req/s (p95: 15.128042ms)
+
+───────────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════════
+End of Report
+═══════════════════════════════════════════════════════════════════

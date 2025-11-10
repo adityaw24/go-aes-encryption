@@ -2,7 +2,7 @@
 Starting stress test...
 URL: http://localhost:8080/encrypt
 Method: POST
-Total Requests: 10000
+Total Requests: 5000
 Concurrency: 10
 Body: {"key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY=","plaintext":"Hello, this is a test message for benchmarking!"}
 
@@ -10,10 +10,21 @@ Running...
 
 ───── Stress Test Results ─────
 
-Total Requests:    10000
+Total Requests:    5000
 Successful:        0 (0.00%)
-Failed:            10000 (100.00%)
-Total Duration:    855.393875ms
-Requests/sec:      11690.52
+Failed:            5000 (100.00%)
+Total Duration:    1.10776925s
+Requests/sec:      4513.58
+
+Latency Statistics:
+  Min:             32.541µs
+  Max:             108.603333ms
+  Average:         2.202377ms
+  Median (p50):    623.541µs
+  p95:             8.269417ms
+  p99:             23.443958ms
+
+Errors by Status Code:
+  404: 5000
 
 ──────────────────────────────────────────

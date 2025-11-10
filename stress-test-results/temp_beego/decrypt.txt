@@ -2,7 +2,7 @@
 Starting stress test...
 URL: http://localhost:8080/decrypt
 Method: POST
-Total Requests: 10000
+Total Requests: 5000
 Concurrency: 10
 Body: {"ciphertext":"FBMl2Hj6P3Nb+RjbpLWALelYmS//PFxrMk81DdCwAy0aphDSR8yzO8spAdI2pM1VecakGlUMfNuohkODKzAAXQ==","key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}
 
@@ -10,10 +10,21 @@ Running...
 
 ───── Stress Test Results ─────
 
-Total Requests:    10000
+Total Requests:    5000
 Successful:        0 (0.00%)
-Failed:            10000 (100.00%)
-Total Duration:    842.542209ms
-Requests/sec:      11868.84
+Failed:            5000 (100.00%)
+Total Duration:    1.093380292s
+Requests/sec:      4572.97
+
+Latency Statistics:
+  Min:             37.875µs
+  Max:             90.381167ms
+  Average:         2.162365ms
+  Median (p50):    588.625µs
+  p95:             7.8975ms
+  p99:             38.434458ms
+
+Errors by Status Code:
+  404: 5000
 
 ──────────────────────────────────────────

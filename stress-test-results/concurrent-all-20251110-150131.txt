@@ -1,0 +1,549 @@
+
+═══════════════════════════════════════════════════════════════════
+Framework: Standard HTTP
+Total Duration: 2s
+═══════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────
+Endpoint: /health
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/health
+Method: GET
+Total Requests: 3000
+Concurrency: 30
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        3000 (100.00%)
+Failed:            0 (0.00%)
+Total Duration:    725.60725ms
+Requests/sec:      4134.47
+
+Latency Statistics:
+  Min:             37µs
+  Max:             165.953084ms
+  Average:         5.860284ms
+  Median (p50):    626.459µs
+  p95:             28.827958ms
+  p99:             124.344958ms
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /encrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/encrypt
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY=","plaintext":"Hello, this is a test message for benchmarking!"}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    730.730667ms
+Requests/sec:      4105.48
+
+Latency Statistics:
+  Min:             31.334µs
+  Max:             180.70775ms
+  Average:         6.681634ms
+  Median (p50):    627.834µs
+  p95:             31.495333ms
+  p99:             121.475458ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /decrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/decrypt
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"ciphertext":"FBMl2Hj6P3Nb+RjbpLWALelYmS//PFxrMk81DdCwAy0aphDSR8yzO8spAdI2pM1VecakGlUMfNuohkODKzAAXQ==","key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    707.537666ms
+Requests/sec:      4240.06
+
+Latency Statistics:
+  Min:             32.333µs
+  Max:             176.15575ms
+  Average:         6.231629ms
+  Median (p50):    709.125µs
+  p95:             17.75325ms
+  p99:             139.6995ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /generate-key
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/generate-key
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"key_length":32}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    683.182041ms
+Requests/sec:      4391.22
+
+Latency Statistics:
+  Min:             36.25µs
+  Max:             165.212333ms
+  Average:         6.154675ms
+  Median (p50):    713.834µs
+  p95:             33.272708ms
+  p99:             92.13575ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════════
+Framework: Echo Framework
+Total Duration: 1s
+═══════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────
+Endpoint: /health
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/health
+Method: GET
+Total Requests: 3000
+Concurrency: 30
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        3000 (100.00%)
+Failed:            0 (0.00%)
+Total Duration:    335.6195ms
+Requests/sec:      8938.69
+
+Latency Statistics:
+  Min:             33.75µs
+  Max:             34.904458ms
+  Average:         2.995518ms
+  Median (p50):    580.583µs
+  p95:             14.045792ms
+  p99:             32.573292ms
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /encrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/encrypt
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY=","plaintext":"Hello, this is a test message for benchmarking!"}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    354.530416ms
+Requests/sec:      8461.90
+
+Latency Statistics:
+  Min:             36.958µs
+  Max:             66.882375ms
+  Average:         2.973213ms
+  Median (p50):    556.416µs
+  p95:             13.894875ms
+  p99:             30.1715ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /decrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/decrypt
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"ciphertext":"FBMl2Hj6P3Nb+RjbpLWALelYmS//PFxrMk81DdCwAy0aphDSR8yzO8spAdI2pM1VecakGlUMfNuohkODKzAAXQ==","key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    372.108625ms
+Requests/sec:      8062.16
+
+Latency Statistics:
+  Min:             31.375µs
+  Max:             46.217667ms
+  Average:         2.990799ms
+  Median (p50):    594.708µs
+  p95:             16.621584ms
+  p99:             29.507333ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /generate-key
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/generate-key
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"key_length":32}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    367.616334ms
+Requests/sec:      8160.68
+
+Latency Statistics:
+  Min:             36.167µs
+  Max:             41.060208ms
+  Average:         3.12769ms
+  Median (p50):    566.625µs
+  p95:             15.863542ms
+  p99:             32.185292ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════════
+Framework: Gin Framework
+Total Duration: 1s
+═══════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────
+Endpoint: /health
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/health
+Method: GET
+Total Requests: 3000
+Concurrency: 30
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        3000 (100.00%)
+Failed:            0 (0.00%)
+Total Duration:    805.977875ms
+Requests/sec:      3722.19
+
+Latency Statistics:
+  Min:             34.125µs
+  Max:             238.501375ms
+  Average:         5.016305ms
+  Median (p50):    577.5µs
+  p95:             18.845333ms
+  p99:             57.351ms
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /encrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/encrypt
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY=","plaintext":"Hello, this is a test message for benchmarking!"}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    825.813375ms
+Requests/sec:      3632.78
+
+Latency Statistics:
+  Min:             38.875µs
+  Max:             237.537167ms
+  Average:         7.409498ms
+  Median (p50):    1.074792ms
+  p95:             26.501959ms
+  p99:             120.455792ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /decrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/decrypt
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"ciphertext":"FBMl2Hj6P3Nb+RjbpLWALelYmS//PFxrMk81DdCwAy0aphDSR8yzO8spAdI2pM1VecakGlUMfNuohkODKzAAXQ==","key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    826.393792ms
+Requests/sec:      3630.23
+
+Latency Statistics:
+  Min:             41.542µs
+  Max:             249.782292ms
+  Average:         7.598539ms
+  Median (p50):    1.264708ms
+  p95:             29.521042ms
+  p99:             117.302875ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /generate-key
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/generate-key
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"key_length":32}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    826.375583ms
+Requests/sec:      3630.31
+
+Latency Statistics:
+  Min:             26.709µs
+  Max:             245.836084ms
+  Average:         7.285599ms
+  Median (p50):    1.169875ms
+  p95:             28.177791ms
+  p99:             105.798375ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════════
+Framework: Beego Framework
+Total Duration: 0s
+═══════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────
+Endpoint: /health
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/health
+Method: GET
+Total Requests: 3000
+Concurrency: 30
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        3000 (100.00%)
+Failed:            0 (0.00%)
+Total Duration:    320.666417ms
+Requests/sec:      9355.52
+
+Latency Statistics:
+  Min:             32.584µs
+  Max:             29.854292ms
+  Average:         2.790902ms
+  Median (p50):    687.25µs
+  p95:             12.689459ms
+  p99:             23.439625ms
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /encrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/encrypt
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY=","plaintext":"Hello, this is a test message for benchmarking!"}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    345.412708ms
+Requests/sec:      8685.26
+
+Latency Statistics:
+  Min:             36.833µs
+  Max:             41.174ms
+  Average:         2.859826ms
+  Median (p50):    759.083µs
+  p95:             13.897708ms
+  p99:             25.006084ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /decrypt
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/decrypt
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"ciphertext":"FBMl2Hj6P3Nb+RjbpLWALelYmS//PFxrMk81DdCwAy0aphDSR8yzO8spAdI2pM1VecakGlUMfNuohkODKzAAXQ==","key":"yehBmNGGlcbmjFb2Sp4GHtZ5rU9BvppB4V8jOPH9iiY="}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    338.875375ms
+Requests/sec:      8852.81
+
+Latency Statistics:
+  Min:             37.833µs
+  Max:             47.903417ms
+  Average:         2.786218ms
+  Median (p50):    755.625µs
+  p95:             13.117167ms
+  p99:             24.987541ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+
+─────────────────────────────────────────────────────────────
+Endpoint: /generate-key
+─────────────────────────────────────────────────────────────
+
+Starting stress test...
+URL: http://localhost:8080/generate-key
+Method: POST
+Total Requests: 3000
+Concurrency: 30
+Body: {"key_length":32}
+
+Running...
+
+───── Stress Test Results ─────
+
+Total Requests:    3000
+Successful:        0 (0.00%)
+Failed:            3000 (100.00%)
+Total Duration:    347.464042ms
+Requests/sec:      8633.99
+
+Latency Statistics:
+  Min:             32.125µs
+  Max:             56.71125ms
+  Average:         3.086754ms
+  Median (p50):    608.167µs
+  p95:             15.128042ms
+  p99:             29.019791ms
+
+Errors by Status Code:
+  404: 3000
+
+──────────────────────────────────────────
+

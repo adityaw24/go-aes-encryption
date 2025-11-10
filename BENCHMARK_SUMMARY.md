@@ -12,9 +12,10 @@ This document provides a performance comparison of four HTTP server implementati
 
 - **Platform**: darwin/amd64
 - **CPU**: VirtualApple @ 2.50GHz
-- **Go Version**: 1.23.0
-- **Test Duration**: 2 seconds per benchmark
+- **Go Version**: 1.24.3
+- **Test Duration**: 3 seconds per benchmark
 - **Concurrency**: 8 goroutines
+- **Last Updated**: November 10, 2025
 
 ## Implementation Details
 
@@ -64,78 +65,89 @@ Features:
 
 | Implementation | ns/op | B/op | allocs/op | Winner |
 |---------------|-------|------|-----------|--------|
-| **Echo**      | **2,471** | 7,196 | 32 | 🏆 |
-| Gin           | 2,487 | 7,132 | 31        | |
-| Standard HTTP | 2,577 | 7,127 | 31        | |
-| Beego         | 3,407 | 7,760 | 37        | |
+| **Standard HTTP** | **2,411** | 7,127 | 31 | 🏆 |
+| Echo          | 2,507 | 7,196 | 32        | |
+| Gin           | 2,565 | 7,132 | 31        | |
+| Beego         | 3,312 | 7,760 | 37        | |
 
-**Winner: Echo** - 0.6% faster than Gin, 4.3% faster than StdHTTP, 37.9% faster than Beego
+**Winner: Standard HTTP** - 4.0% faster than Echo, 6.4% faster than Gin, 37.4% faster than Beego
 
 ### Generate Key Endpoint (AES-256)
 
 | Implementation | ns/op | B/op | allocs/op | Winner |
 |---------------|-------|------|-----------|--------|
-| **Standard HTTP** | **3,176** | 7,713 | 33 | 🏆 |
-| Echo          | 3,178 | 7,781 | 34        | |
-| Gin           | 3,195 | 7,717 | 33        | |
-| Beego         | 4,235 | 8,554 | 43        | |
+| **Gin**       | **3,141** | 7,717 | 33 | 🏆 |
+| Standard HTTP | 3,173 | 7,713 | 33        | |
+| Echo          | 3,342 | 7,781 | 34        | |
+| Beego         | 4,457 | 8,554 | 43        | |
 
-**Winner: Standard HTTP** - 0.06% faster than Echo, 0.6% faster than Gin, 33.4% faster than Beego
+**Winner: Gin** - 1.0% faster than Standard HTTP, 6.4% faster than Echo, 41.9% faster than Beego
 
 ### Encrypt Endpoint
 
 | Implementation | ns/op | B/op | allocs/op | Winner |
 |---------------|-------|------|-----------|--------|
-| **Echo**      | **4,245** | 9,266 | 43 | 🏆 |
-| Standard HTTP | 4,358 | 9,196 | 42        | |
-| Gin           | 4,373 | 9,202 | 42        | |
-| Beego         | 5,678 | 10,039 | 52        | |
+| **Standard HTTP** | **4,388** | 9,196 | 42 | 🏆 |
+| Echo          | 4,712 | 9,266 | 43        | |
+| Gin           | 4,776 | 9,202 | 42        | |
+| Beego         | 5,509 | 10,039 | 52        | |
 
-**Winner: Echo** - 2.7% faster than StdHTTP, 3.0% faster than Gin, 33.8% faster than Beego
+**Winner: Standard HTTP** - 7.4% faster than Echo, 8.8% faster than Gin, 25.5% faster than Beego
 
 ### Decrypt Endpoint
 
 | Implementation | ns/op | B/op | allocs/op | Winner |
 |---------------|-------|------|-----------|--------|
-| **Echo**      | **4,209** | 9,080 | 39 | 🏆 |
-| Standard HTTP | 4,408 | 9,011 | 38        | |
-| Gin           | 4,447 | 9,017 | 38        | |
-| Beego         | 5,362 | 9,853 | 48        | |
+| **Echo**      | **3,912** | 9,080 | 39 | 🏆 |
+| Gin           | 3,997 | 9,017 | 38        | |
+| Standard HTTP | 4,002 | 9,011 | 38        | |
+| Beego         | 5,603 | 9,853 | 48        | |
 
-**Winner: Echo** - 4.7% faster than StdHTTP, 5.7% faster than Gin, 27.4% faster than Beego
+**Winner: Echo** - 2.2% faster than Gin, 2.3% faster than Standard HTTP, 43.2% faster than Beego
 
 ### Health Check (Parallel - 8 goroutines)
 
 | Implementation | ns/op | B/op | allocs/op | Winner |
 |---------------|-------|------|-----------|--------|
-| **Echo**      | **2,331** | 7,206 | 32 | 🏆 |
-| Standard HTTP | 2,384 | 7,133 | 31        | |
-| Gin           | 2,424 | 7,143 | 31        | |
-| Beego         | 3,049 | 7,788 | 37        | |
+| **Standard HTTP** | **2,273** | 7,133 | 31 | 🏆 |
+| Echo          | 2,521 | 7,206 | 32        | |
+| Gin           | 2,820 | 7,143 | 31        | |
+| Beego         | 3,054 | 7,788 | 37        | |
 
-**Winner: Echo** - 2.3% faster than StdHTTP, 4.0% faster than Gin, 30.8% faster than Beego
+**Winner: Standard HTTP** - 10.9% faster than Echo, 24.1% faster than Gin, 34.4% faster than Beego
 
 ### Encrypt (Parallel - 8 goroutines)
 
 | Implementation | ns/op | B/op | allocs/op | Winner |
 |---------------|-------|------|-----------|--------|
-| **Echo**      | **3,563** | 9,273 | 43 | 🏆 |
-| Standard HTTP | 3,734 | 9,200 | 42        | |
-| Gin           | 3,771 | 9,213 | 42        | |
-| Beego         | 4,242 | 10,058 | 52        | |
+| **Standard HTTP** | **3,626** | 9,199 | 42 | 🏆 |
+| Gin           | 3,650 | 9,213 | 42        | |
+| Beego         | 4,269 | 10,058 | 52        | |
+| Echo          | 4,441 | 9,274 | 43        | |
 
-**Winner: Echo** - 4.8% faster than StdHTTP, 5.8% faster than Gin, 19.1% faster than Beego
+**Winner: Standard HTTP** - 0.7% faster than Gin, 17.7% faster than Beego, 22.5% faster than Echo
+
+### Decrypt (Parallel - 8 goroutines)
+
+| Implementation | ns/op | B/op | allocs/op | Winner |
+|---------------|-------|------|-----------|--------|
+| **Standard HTTP** | **2,976** | 9,014 | 38 | 🏆 |
+| Echo          | 3,095 | 9,090 | 39        | |
+| Gin           | 3,168 | 9,029 | 38        | |
+| Beego         | 4,289 | 9,882 | 48        | |
+
+**Winner: Standard HTTP** - 4.0% faster than Echo, 6.5% faster than Gin, 44.1% faster than Beego
 
 ### Memory Allocation Benchmark
 
 | Implementation | ns/op | B/op | allocs/op | Winner |
 |---------------|-------|------|-----------|--------|
-| **Standard HTTP** | **4,108** | **8,924** | **42** | 🥇 Memory |
-| Gin           | 4,176 | 8,930 | 42        | 🥈 Speed & Allocs |
-| Echo          | 4,342 | 8,994 | 43        | 🥉 Speed |
-| Beego         | 5,468 | 9,769 | 52        | |
+| **Gin**       | **4,338** | 8,930 | 42 | 🥇 Balanced |
+| Echo          | 4,362 | 8,994 | 43        | 🥈 Speed |
+| Standard HTTP | 4,364 | **8,924** | **42**        | 🥉 Memory |
+| Beego         | 5,415 | 9,769 | 52        | |
 
-**Winner: Standard HTTP** (memory & speed) / **Gin** (balanced) / **Echo** (competitive)
+**Winner: Gin** (best speed-memory balance) / **Standard HTTP** (lowest memory) / **Echo** (competitive)
 
 ## How to Run Benchmarks
 
@@ -178,18 +190,18 @@ go run main.go
 ## Overall Performance Summary
 
 ### Wins by Framework:
-- **Echo**: 5 wins 🥇 (Health Check Sequential, Encrypt, Decrypt, Both Parallel tests)
-- **Standard HTTP**: 2 wins 🥈 (Generate Key, Memory efficiency)
-- **Gin**: 0 wins 🥉 (Competitive but not winning)
+- **Standard HTTP**: 5 wins 🥇 (Health Check Sequential, Encrypt, Health Check Parallel, Encrypt Parallel, Decrypt Parallel)
+- **Gin**: 2 wins 🥈 (Generate Key, Memory Allocation Balance)
+- **Echo**: 1 win 🥉 (Decrypt)
 - **Beego**: 0 wins (Slower than others)
 
 ### Performance Rankings:
 
 #### Speed (lower ns/op is better):
-1. 🥇 **Echo** - Best overall performance (won 5/8 benchmarks)
-2. 🥈 **Standard HTTP** - Excellent performance, especially at key generation
-3. 🥉 **Gin** - Very competitive, close to top performers
-4. **Beego** - 19-38% slower than others
+1. 🥇 **Standard HTTP** - Best overall performance (won 5/8 benchmarks, 62.5% win rate)
+2. 🥈 **Gin** - Excellent performance, especially at key generation (won 2/8 benchmarks, 25% win rate)
+3. 🥉 **Echo** - Very competitive, best at decryption (won 1/8 benchmarks, 12.5% win rate)
+4. **Beego** - 17-44% slower than others (0/8 benchmarks)
 
 #### Memory Efficiency (lower B/op is better):
 1. 🥇 **Standard HTTP** - 8,924 B/op (most efficient)
@@ -206,34 +218,41 @@ go run main.go
 ## Key Insights
 
 ### 1. Performance Differences Are Minimal
-- **Maximum difference: < 10%** across all benchmarks
-- All three implementations are **production-ready**
-- Real-world network latency (10-100ms) will dominate framework overhead (2-4µs)
+- **Maximum difference: < 25%** across most benchmarks
+- All implementations are **production-ready**
+- Real-world network latency (10-100ms) will dominate framework overhead (2-5µs)
 - Choose based on **maintainability and features**, not raw speed alone
 
-### 2. Standard HTTP Excels Overall
-- ✅ Best performance in **parallel workloads** (crucial for production)
-- ✅ **Lowest memory footprint** (important for containers/microservices)
+### 2. Standard HTTP is the Clear Winner
+- ✅ **Won 5 out of 8 benchmarks** (most wins, 62.5% win rate)
+- ✅ **Best performance in parallel workloads** (won both encrypt and decrypt parallel tests)
+- ✅ **Fastest at health checks** (4.0-34.4% faster than others)
+- ✅ **Fastest at encryption** (7.4-25.5% faster in sequential, 0.7-22.5% faster in parallel)
+- ✅ **Fastest at parallel decryption** (4.0-44.1% faster than others)
+- ✅ **Lowest memory footprint** (8,924 B/op, important for containers/microservices)
 - ✅ **Zero external dependencies** (easier maintenance, smaller binary)
 - ✅ Most **consistent performance** across all operations
 
-### 3. Echo is the Overall Winner
-- ✅ **Won 5 out of 8 benchmarks** (most wins)
-- ✅ **Fastest at encryption/decryption** (2.7-5.8% faster than others)
-- ✅ **Best parallel performance** (4.8% faster than StdHTTP in parallel encrypt)
-- ✅ **Best decrypt performance** (4.7-27.4% faster than others)
-- ✅ Excellent balance of **speed and developer features**
-- ⚠️ Slightly higher memory usage (0.8%) is **acceptable trade-off** for performance
-
-### 4. Gin is Extremely Competitive
+### 3. Gin is Strong Contender
+- ✅ **Won 2 out of 8 benchmarks** (25% win rate)
+- ✅ **Fastest at key generation** (1.0-41.9% faster than others)
+- ✅ **Best speed-memory balance** in memory allocation test
 - ✅ **Tied with StdHTTP** for lowest allocations (42 allocs/op)
 - ✅ **Second-lowest memory footprint** (8,930 B/op, only 0.07% more than StdHTTP)
-- ✅ Performance within **0.6-5.8%** of top performers
-- ✅ Excellent **balance of speed and efficiency**
-- ✅ Best for **high-performance** applications needing framework features
+- ✅ Performance within **0.7-10%** of Standard HTTP
+- ✅ Excellent for **high-performance** applications needing framework features
+
+### 4. Echo is Competitive but Not Leading
+- ✅ **Won 1 out of 8 benchmarks** (12.5% win rate)
+- ✅ **Best at sequential decryption** (2.2-43.2% faster than others)
+- ⚠️ Slower at most other operations (4.0-22.5% slower than Standard HTTP)
+- ⚠️ Slightly higher memory usage (8,994 B/op, 0.8% more than StdHTTP)
+- ✅ Still good balance of **speed and developer features**
+- ✅ Competitive for most workloads
 
 ### 5. Beego is Feature-Rich but Slower
-- ⚠️ **19-38% slower** than top performers
+- ⚠️ **Won 0 out of 8 benchmarks** (0% win rate)
+- ⚠️ **17-44% slower** than top performers
 - ⚠️ **Higher memory usage** (9,769 B/op, 9.5% more than StdHTTP)
 - ⚠️ **Most allocations** (52 allocs/op, 24% more than top frameworks)
 - ✅ Good for **MVC applications** where performance is not critical
@@ -242,32 +261,38 @@ go run main.go
 ## Recommendations
 
 ### Use **Standard HTTP** (net/http) if:
+- ✅ **Maximum performance** is critical (won 62.5% of benchmarks)
 - ✅ **Zero dependencies** is a priority (smaller binary, easier updates)
 - ✅ **Minimal memory footprint** required (containers, cloud functions)
-- ✅ **Maximum concurrent performance** needed (high-traffic services)
+- ✅ **Best concurrent performance** needed (won both parallel encrypt and decrypt tests)
+- ✅ **Fastest health checks** required (4.0-37.4% faster)
+- ✅ **Fastest encryption** needed (7.4-25.5% faster)
+- ✅ **Fastest parallel decryption** needed (4.0-44.1% faster)
 - ✅ **Long-term stability** is critical (backed by Go team)
 - ✅ Deploying to **resource-constrained environments**
 
-**Best for**: Production microservices, serverless, high-concurrency applications
-
-### Use **Echo Framework** if:
-- ✅ Need **rich middleware ecosystem** (auth, logging, rate limiting)
-- ✅ **Developer productivity** is priority (validation, binding, etc.)
-- ✅ Want **built-in features** without extra packages
-- ✅ **Encryption performance** is critical workload
-- ✅ Team prefers **framework conventions** over stdlib
-
-**Best for**: Rapid development, feature-rich APIs, teams wanting batteries-included
+**Best for**: Production microservices, serverless, high-concurrency applications, performance-critical services
 
 ### Use **Gin Framework** if:
-- ✅ Need **maximum performance with framework features** (best of both worlds)
-- ✅ Want **minimal memory footprint** among frameworks (almost equal to stdlib)
+- ✅ Need **framework features with near-stdlib performance** (0.7-10% of StdHTTP)
+- ✅ Want **fastest key generation** (1.0-41.9% faster than others)
+- ✅ Want **minimal memory footprint** among frameworks (only 0.07% more than stdlib)
+- ✅ **Tied for lowest allocations** with Standard HTTP (42 allocs/op)
 - ✅ Need **fast JSON serialization** (Gin's specialty)
 - ✅ Prefer **production-ready defaults** (release mode, optimized middleware)
-- ✅ Want **excellent performance at simple operations** (health checks, key generation)
 - ✅ Team values **framework ergonomics** with minimal overhead
 
 **Best for**: High-performance APIs, microservices, teams wanting speed + convenience
+
+### Use **Echo Framework** if:
+- ✅ **Decryption performance** is the critical workload (2.2-43.2% faster)
+- ✅ Need **rich middleware ecosystem** (auth, logging, rate limiting)
+- ✅ **Developer productivity** is priority (validation, binding, etc.)
+- ✅ Want **built-in features** without extra packages
+- ✅ Team prefers **framework conventions** over stdlib
+- ✅ Performance within **4.0-22.5%** of Standard HTTP is acceptable
+
+**Best for**: Rapid development, feature-rich APIs, decryption-heavy workloads, teams wanting batteries-included
 
 ### Use **Beego Framework** if:
 - ✅ Need **full MVC framework** with batteries included
@@ -283,39 +308,45 @@ go run main.go
 
 ### For This AES Encryption Service:
 
-**Winner: Echo Framework 🥇**
+**Winner: Standard HTTP (net/http) 🥇**
 
-**Echo Framework** wins for:
-1. **Best overall performance** (5 out of 8 benchmarks)
-2. **Fastest at encryption/decryption** (2.7-5.8% faster than others)
-3. **Best parallel performance** (won both parallel tests)
-4. **Best decrypt performance** (4.7-27.4% faster than others)
-5. **Excellent developer experience** with rich middleware
-6. **Production-proven** and widely adopted
+**Standard HTTP** wins for:
+1. **Best overall performance** (5 out of 8 benchmarks, 62.5% win rate)
+2. **Fastest at health checks** (4.0-37.4% faster, crucial for monitoring)
+3. **Fastest at encryption** (7.4-25.5% faster sequential, 0.7-22.5% faster parallel)
+4. **Best parallel performance** (won both encrypt and decrypt parallel tests)
+5. **Fastest parallel decryption** (4.0-44.1% faster than others)
+6. **Absolute lowest memory** (8,924 B/op, best for containers)
+7. **Lowest allocations** (tied at 42 allocs/op)
+8. **Zero dependencies** (easier to maintain long-term)
+9. **Production stability** backed by Go team
 
-**Standard HTTP (net/http)** is excellent for:
-1. **Absolute lowest memory** (8,924 B/op)
-2. **Zero dependencies** (easier to maintain long-term)
-3. **HTTP/2 native support** (no framework needed)
-4. **Competitive performance** (within 0.06-4.8% of top)
-5. **Production stability** backed by Go team
+**Gin Framework** 🥈 is excellent for:
+1. **Won 2 out of 8 benchmarks** (25% win rate)
+2. **Fastest key generation** (1.0-41.9% faster than others)
+3. **Best speed-memory balance** in allocation test
+4. **Near-identical memory efficiency** to stdlib (+0.07%)
+5. **Tied for lowest allocations** (42 allocs/op)
+6. **Framework features with minimal overhead**
+7. **Performance within 0.7-10%** of Standard HTTP
 
-**Gin Framework** is great if you need:
-1. **Near-identical memory efficiency** to stdlib (+0.07%)
-2. **Tied for lowest allocations** (42 allocs/op)
-3. **Framework features with minimal overhead**
-4. **Very competitive performance** (within 0.6-5.8% of top)
+**Echo Framework** 🥉 is good for:
+1. **Won 1 out of 8 benchmarks** (12.5% win rate)
+2. **Fastest at sequential decryption** (2.2-43.2% faster than others)
+3. **Rich middleware ecosystem** for rapid development
+4. **Competitive performance** (within 4.0-22.5% of Standard HTTP)
+5. **Excellent developer experience**
 
 **Beego** is suitable for:
 - Full-stack MVC applications
 - Admin panels and CRUD apps
 - When you need built-in ORM and session management
-- Performance is not the top priority
+- Performance is not the top priority (0 wins, 17-44% slower)
 
 **All four are production-ready.** Choose based on your priorities:
-- **Maximum performance** → Echo
-- **Zero dependencies + good performance** → Standard HTTP
-- **Framework features + efficiency** → Gin
+- **Maximum performance + zero dependencies** → Standard HTTP
+- **Framework features + near-stdlib performance** → Gin
+- **Sequential decryption performance + developer productivity** → Echo
 - **Full MVC framework** → Beego
 
 ## Additional Resources
